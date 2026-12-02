@@ -78,7 +78,7 @@ jobs:
         # Pinned to the commit behind v4.1.1: tags are mutable. 2.21.3 pinned a
         # manylinux image tag that no longer resolves ("No such image:
         # quay.io/pypa/manylinux_2_28_x86_64:2024.10.07-1").
-        uses: pypa/cibuildwheel@4726cd35bb13f7bde50cf2761f2499ac7b3aa32c # v4.1.1
+        uses: pypa/cibuildwheel@f9b966cfadf4109556cadc5bb39ddb72d0ce664e # v4.3.5
         env:
           # abi3 from 3.12 up (one wheel serves 3.12/3.13/3.14+); 3.9-3.11 need
           # version-specific wheels because the stable ABI predates 3.12.
