@@ -1,0 +1,2 @@
+# vcpkg applies these patches: keep LF even with core.autocrlf
+* text eol=lf
