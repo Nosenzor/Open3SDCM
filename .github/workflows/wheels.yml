@@ -118,7 +118,7 @@ jobs:
           CIBW_TEST_REQUIRES: pytest numpy
           CIBW_TEST_COMMAND: pytest {project}/python/tests -q
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wheels-${{ matrix.triplet }}
           path: wheelhouse/*.whl
@@ -135,7 +135,7 @@ jobs:
       - run: pipx run build --sdist
       - name: Verify sdist metadata
         run: pipx run twine check dist/*.tar.gz
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sdist
           path: dist/*.tar.gz
