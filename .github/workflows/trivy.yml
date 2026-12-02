@@ -1,0 +1,40 @@
+name: Trivy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 8 * * 3' # scan hebdomadaire le mercredi à 8h UTC
+  workflow_dispatch:
+
+jobs:
+  trivy:
+    name: Scan Trivy (vulnérabilités, secrets, misconfig)
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Scan du système de fichiers avec Trivy
+        uses: aquasecurity/trivy-action@0.29.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          scanners: 'vuln,secret,misconfig'
+          severity: 'CRITICAL,HIGH'
+          # Publie les résultats dans l'onglet Code scanning de GitHub
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+
+      - name: Upload des résultats SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: 'trivy-results.sarif'
+          category: trivy
