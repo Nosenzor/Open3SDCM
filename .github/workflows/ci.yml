@@ -86,7 +86,7 @@ jobs:
 
       - name: Configure and build (Linux)
         if: runner.os == 'Linux'
-        uses: lukka/run-cmake@v10.7
+        uses: lukka/run-cmake@v10.9
         with:
           cmakeListsTxtPath: '${{ github.workspace }}/CMakeLists.txt'
           configurePreset: ninja-release-vcpkg-tests
@@ -98,7 +98,7 @@ jobs:
 
       - name: Configure and build (macOS / Windows)
         if: runner.os != 'Linux'
-        uses: lukka/run-cmake@v10.7
+        uses: lukka/run-cmake@v10.9
         with:
           cmakeListsTxtPath: '${{ github.workspace }}/CMakeLists.txt'
           configurePreset: ninja-release-vcpkg-tests
@@ -197,7 +197,7 @@ jobs:
           VCPKG_FORCE_SYSTEM_BINARIES: 1
 
       - name: Configure and build with sanitizers
-        uses: lukka/run-cmake@v10.7
+        uses: lukka/run-cmake@v10.9
         with:
           cmakeListsTxtPath: '${{ github.workspace }}/CMakeLists.txt'
           configurePreset: ninja-sanitizers-vcpkg
