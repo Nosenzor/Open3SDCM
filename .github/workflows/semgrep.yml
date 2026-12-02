@@ -1,0 +1,30 @@
+name: Semgrep
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 7 * * 2' # scan hebdomadaire le mardi à 7h UTC
+  workflow_dispatch:
+
+jobs:
+  semgrep:
+    name: Analyse statique Semgrep
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write # pour publier les findings dans l'onglet Security
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      # p/cpp : règles C/C++ (buffer overflow, use-after-free, crypto faible...)
+      # Remplacer par p/ci pour un scan multi-langages plus large.
+      - uses: semgrep/semgrep-action@v1
+        with:
+          config: p/cpp
+          generateSarif: true

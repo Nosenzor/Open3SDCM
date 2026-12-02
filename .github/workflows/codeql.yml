@@ -1,0 +1,43 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1' # scan hebdomadaire le lundi à 6h UTC
+  workflow_dispatch:
+
+jobs:
+  analyze:
+    name: Analyse CodeQL (C/C++)
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write # requis pour uploader les résultats SARIF
+      contents: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ['cpp']
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Initialiser CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          # Jeux de requêtes C++ : sécurité mémoire, injection, crypto, etc.
+          queries: security-extended
+
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+
+      - name: Analyse CodeQL
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: '/language:${{ matrix.language }}'

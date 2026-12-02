@@ -1,0 +1,20 @@
+version: 2
+updates:
+  # Surveille les dépendances vcpkg (vcpkg.json) et ouvre des PR de mise à jour
+  - package-ecosystem: 'vcpkg'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 10
+    labels:
+      - 'dependencies'
+
+  # Surveille les GitHub Actions utilisées dans .github/workflows
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 10
+    labels:
+      - 'dependencies'
+      - 'github-actions'
