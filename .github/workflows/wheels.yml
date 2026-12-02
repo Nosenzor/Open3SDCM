@@ -59,7 +59,7 @@ jobs:
       # vcpkg's binary cache. It lives inside the workspace because that is the
       # only path visible inside cibuildwheel's manylinux container.
       - name: Restore vcpkg binary cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ github.workspace }}/.vcpkg-cache
           key: vcpkg-${{ matrix.triplet }}-${{ env.VCPKG_COMMIT }}-${{ hashFiles('Lib/CMakeLists.txt') }}
