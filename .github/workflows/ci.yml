@@ -96,15 +96,30 @@ jobs:
           CXX: ${{ matrix.cxx }}
           VCPKG_FORCE_SYSTEM_BINARIES: ${{ runner.os == 'Linux' && '1' || '' }}
 
-      - name: Configure and build (macOS / Windows)
-        if: runner.os != 'Linux'
+      - name: Configure and build (macOS)
+        if: runner.os == 'macOS'
         uses: lukka/run-cmake@v10.7
         with:
           cmakeListsTxtPath: '${{ github.workspace }}/CMakeLists.txt'
           configurePreset: ninja-release-vcpkg-tests
           buildPreset: ninja-release-vcpkg-tests
+
+      # On Windows, run cmake directly instead of via lukka/run-cmake:
+      # both actions re-export the environment by parsing `vcpkg env ... set`
+      # line by line, which truncates the multi-line X_VCPKG_RECURSIVE_DATA
+      # JSON emitted by the vcpkg tool shipped with baseline 2026.10.16 (and
+      # re-exports its "poison" value afterwards), so the vcpkg.exe spawned by
+      # the CMake toolchain fails to parse it. Dropping the variable from the
+      # process environment keeps that invocation clean.
+      - name: Configure and build (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
         env:
-          SCCACHE_GHA_ENABLED: ${{ runner.os == 'Windows' && 'true' || '' }}
+          SCCACHE_GHA_ENABLED: 'true'
+        run: |
+          $env:X_VCPKG_RECURSIVE_DATA = $null
+          cmake --preset ninja-release-vcpkg-tests
+          cmake --build --preset ninja-release-vcpkg-tests
 
       - name: Run tests
         run: ctest --preset ninja-release-vcpkg-tests --output-on-failure
