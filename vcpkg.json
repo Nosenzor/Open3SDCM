@@ -6,7 +6,15 @@
   "dependencies": [
     "boost-dynamic-bitset",
     "openssl",
-    "poco"
+    {
+      "name": "poco",
+      "features": ["xml", "json", "zip"],
+      "platform": "!emscripten"
+    },
+    {
+      "name": "poco",
+      "platform": "emscripten"
+    }
   ],
   "features": {
     "cli": {
