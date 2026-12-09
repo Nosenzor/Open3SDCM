@@ -2,7 +2,7 @@
 #include "ParseDcm.h"
 
 #include <boost/program_options.hpp>
-#include <fmt/core.h>
+#include <fmt/format.h>
 #include <filesystem>
 #include <iostream>
 #include <chrono>
