@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ 
+ project(zip
+   LANGUAGES C
+-  VERSION "0.3.0")
++  VERSION "0.3.3")
+ set(CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake" ${CMAKE_MODULE_PATH})
+ set(CMAKE_VERBOSE_MAKEFILE ON)
+ 

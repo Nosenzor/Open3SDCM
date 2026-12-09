@@ -2,7 +2,7 @@
 #include <assimp/Importer.hpp>
 #include <assimp/scene.h>
 #include <assimp/postprocess.h>
-#include <fmt/core.h>
+#include <fmt/format.h>
 #include <algorithm>
 #include <set>
 #include <array>
