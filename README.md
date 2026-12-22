@@ -1,5 +1,7 @@
 # Open3SDCM
 
+[![CI](https://github.com/Nosenzor/Open3SDCM/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Nosenzor/Open3SDCM/actions/workflows/ci.yml)
+
 An open-source C++20 library and CLI tool for converting 3Shape DCM files to standard 3D formats (STL, OBJ, PLY).
 
 ## Features & Achievements
